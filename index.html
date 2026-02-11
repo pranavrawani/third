@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story ❤️</title>
+    <style>
+        :root {
+            --bg-color: #fdf2f4;
+            --text-color: #4a4a4a;
+            --accent-color: #ff4d6d;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- PARALLAX CONTAINER --- */
+        .parallax-wrapper {
+            height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            perspective: 2px;
+        }
+
+        .section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            padding: 20px;
+        }
+
+        /* --- PARALLAX BACKGROUNDS --- */
+        .bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            transform: translateZ(-1px) scale(2);
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.8) sepia(0.2);
+        }
+
+        /* Set specific backgrounds for each section */
+        .bg1 { background-image: url('https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?auto=format&fit=crop&w=1000&q=80'); }
+        .bg2 { background-image: url('https://images.unsplash.com/photo-1516589174418-0a41f97480a8?auto=format&fit=crop&w=1000&q=80'); }
+        .bg3 { background-image: url('https://images.unsplash.com/photo-1522673607200-1648832cee98?auto=format&fit=crop&w=1000&q=80'); }
+
+        /* --- CONTENT & ANIMATIONS --- */
+        .content {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            opacity: 0;
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Animation Variants */
+        .slide-left { transform: translateX(-100px); }
+        .slide-right { transform: translateX(100px); }
+        .fade-in { transform: translateY(50px); }
+
+        /* Active State (triggered by JS) */
+        .content.active {
+            opacity: 1;
+            transform: translate(0) !important;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* --- FINAL SECTION --- */
+        .final-section {
+            background-color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .heart {
+            font-size: 5rem;
+            color: var(--accent-color);
+            animation: bounce 1s infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); filter: drop-shadow(0 0 5px rgba(255,77,109,0.3)); }
+            to { transform: scale(1.2); filter: drop-shadow(0 0 20px rgba(255,77,109,0.6)); }
+        }
+
+        .to-be-continued {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        /* --- MOBILE ADJUSTMENTS --- */
+        @media (max-width: 768px) {
+            .bg-layer { transform: none; } /* Disable 3D on mobile for performance */
+            .section { perspective: none; }
+            h2 { font-size: 1.8rem; }
+            p { font-size: 1rem; }
+            .content { padding: 25px; margin: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="parallax-wrapper">
+        
+        <section class="section">
+            <div class="bg-layer bg1"></div>
+            <div class="content fade-in">
+                <h2>Our Story Begins</h2>
+                <p>"In a world full of billions, my eyes always found you. Every chapter since has been my favorite."</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="bg-layer bg2"></div>
+            <div class="content slide-left">
+                <h2>The Little Moments</h2>
+                <p>"It wasn't just the big dates, but the quiet coffee mornings and the late-night laughs that built our home."</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="bg-layer bg3"></div>
+            <div class="content slide-right">
+                <h2>My Forever Valentine</h2>
+                <p>"They say home is a place, but for me, home has always been a person. Specifically, you."</p>
+            </div>
+        </section>
+
+        <section class="final-section">
+            <div class="heart">❤️</div>
+            <div class="to-be-continued">To be continued...</div>
+            <p style="margin-top: 40px; color: #ff4d6d;">Happy Valentine's Day, My Love!</p>
+        </section>
+
+    </div>
+
+    <script>
+        // Intersection Observer to trigger animations on scroll
+        const observerOptions = {
+            threshold: 0.5 // Trigger when 50% of the section is visible
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Attach observer to all content cards
+        document.querySelectorAll('.content').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add a click effect to the heart
+        document.querySelector('.heart').addEventListener('click', () => {
+            alert("I Love You More!");
+        });
+    </script>
+</body>
+</html>
